@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cuv1cqhdfk5f5"]
+
+[ext_resource type="Script" uid="uid://goixhva6tiyq" path="res://Scripts/Pieces (Node).gd" id="1_gl6un"]
+[ext_resource type="Texture2D" uid="uid://ds2u0x71snymw" path="res://Sprites/Piece_1.png" id="2_7lihs"]
+[ext_resource type="Texture2D" uid="uid://dwp0vx58i6v70" path="res://Sprites/Board.png" id="2_j5yw3"]
+[ext_resource type="Texture2D" uid="uid://d2yivm65fhib4" path="res://Sprites/Piece_1_s.png" id="3_fgofq"]
+[ext_resource type="Texture2D" uid="uid://drtesf26hj5h6" path="res://Sprites/Piece_2.png" id="4_2irst"]
+[ext_resource type="Texture2D" uid="uid://d3jdc2c7jvwle" path="res://Sprites/Piece_2_s.png" id="5_bf53h"]
+
+[node name="Game" type="Node2D" unique_id=2051148317]
+
+[node name="Pieces" type="Node2D" parent="." unique_id=249715451]
+script = ExtResource("1_gl6un")
+texture1_1 = ExtResource("2_7lihs")
+texture1_2 = ExtResource("3_fgofq")
+texture2_1 = ExtResource("4_2irst")
+texture2_2 = ExtResource("5_bf53h")
+
+[node name="Board" type="Sprite2D" parent="." unique_id=439770730]
+position = Vector2(1050, 538)
+texture = ExtResource("2_j5yw3")
