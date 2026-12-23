@@ -36,7 +36,7 @@ func set_piece_to_hole(piece: Sprite2D, local_hole_index: int):
 	var old_index: int = piece.indexes[piece.hole_index]
 	var new_index: int = piece.indexes[local_hole_index]
 	var vector: Vector2 = Global.holes_coord[new_index]
-	var add_y: int = -25 if new_index < 12 else 25
+	var add_y = -25 * Global.global_scale[1] if new_index < 12 else 25 * Global.global_scale[1]
 	var add_vector:Vector2 = Vector2(0, add_y)
 	Global.pieces_in_holes[old_index].erase(piece)
 	if Global.pieces_in_holes[new_index] == []:

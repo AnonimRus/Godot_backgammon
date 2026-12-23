@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ds2u0x71snymw"
-path="res://.godot/imported/Piece_1.png-daa2d233708df92267ffdb09974ce69d.ctex"
+uid="uid://djflxgf62aa07"
+path="res://.godot/imported/Die2.png-c0d323f9e8955be513cd63209197bbf9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/Piece_1.png"
-dest_files=["res://.godot/imported/Piece_1.png-daa2d233708df92267ffdb09974ce69d.ctex"]
+source_file="res://Sprites/Dice/Die2.png"
+dest_files=["res://.godot/imported/Die2.png-c0d323f9e8955be513cd63209197bbf9.ctex"]
 
 [params]
 

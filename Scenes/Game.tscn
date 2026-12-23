@@ -1,11 +1,23 @@
 [gd_scene format=3 uid="uid://cuv1cqhdfk5f5"]
 
 [ext_resource type="Script" uid="uid://goixhva6tiyq" path="res://Scripts/Pieces (Node).gd" id="1_gl6un"]
-[ext_resource type="Texture2D" uid="uid://ds2u0x71snymw" path="res://Sprites/Piece_1.png" id="2_7lihs"]
+[ext_resource type="Texture2D" uid="uid://ds2u0x71snymw" path="res://Sprites/Pieces/Piece_1.png" id="2_7lihs"]
 [ext_resource type="Texture2D" uid="uid://dwp0vx58i6v70" path="res://Sprites/Board.png" id="2_j5yw3"]
-[ext_resource type="Texture2D" uid="uid://d2yivm65fhib4" path="res://Sprites/Piece_1_s.png" id="3_fgofq"]
-[ext_resource type="Texture2D" uid="uid://drtesf26hj5h6" path="res://Sprites/Piece_2.png" id="4_2irst"]
-[ext_resource type="Texture2D" uid="uid://d3jdc2c7jvwle" path="res://Sprites/Piece_2_s.png" id="5_bf53h"]
+[ext_resource type="Texture2D" uid="uid://d2yivm65fhib4" path="res://Sprites/Pieces/Piece_1_s.png" id="3_fgofq"]
+[ext_resource type="Texture2D" uid="uid://drtesf26hj5h6" path="res://Sprites/Pieces/Piece_2.png" id="4_2irst"]
+[ext_resource type="Texture2D" uid="uid://d3jdc2c7jvwle" path="res://Sprites/Pieces/Piece_2_s.png" id="5_bf53h"]
+[ext_resource type="Script" uid="uid://c7l1j0of67y17" path="res://Scripts/Points (Node).gd" id="7_2irst"]
+[ext_resource type="Script" uid="uid://j1tp55w4vsst" path="res://Scripts/Board.gd" id="7_bf53h"]
+[ext_resource type="Texture2D" uid="uid://dn0djqv8pmoef" path="res://Sprites/Point.png" id="7_fgofq"]
+[ext_resource type="Script" uid="uid://d1rqxeun3pivd" path="res://Scripts/Button + Dice (Node).gd" id="10_71axn"]
+[ext_resource type="Texture2D" uid="uid://dxenvb3706sq8" path="res://Sprites/Button.png" id="11_dahhg"]
+[ext_resource type="Texture2D" uid="uid://yor8a41icr0m" path="res://Sprites/Dice/Die0.png" id="11_x3xnh"]
+[ext_resource type="Texture2D" uid="uid://cxbf386mda3qr" path="res://Sprites/Dice/Die1.png" id="12_8r6kd"]
+[ext_resource type="Texture2D" uid="uid://djflxgf62aa07" path="res://Sprites/Dice/Die2.png" id="13_tfod6"]
+[ext_resource type="Texture2D" uid="uid://j7s00s1b6fok" path="res://Sprites/Dice/Die3.png" id="14_rajel"]
+[ext_resource type="Texture2D" uid="uid://pib1hwgsfaib" path="res://Sprites/Dice/Die4.png" id="15_vvhu1"]
+[ext_resource type="Texture2D" uid="uid://c1q5g5mic6ot7" path="res://Sprites/Dice/Die5.png" id="16_lbihj"]
+[ext_resource type="Texture2D" uid="uid://dap7w50fcauq4" path="res://Sprites/Dice/Die6.png" id="17_raj38"]
 
 [node name="Game" type="Node2D" unique_id=2051148317]
 
@@ -16,6 +28,19 @@ texture1_2 = ExtResource("3_fgofq")
 texture2_1 = ExtResource("4_2irst")
 texture2_2 = ExtResource("5_bf53h")
 
-[node name="Board" type="Sprite2D" parent="." unique_id=439770730]
+[node name="Board" type="Sprite2D" parent="." unique_id=439770730 node_paths=PackedStringArray("sfx_player")]
 position = Vector2(1050, 538)
 texture = ExtResource("2_j5yw3")
+script = ExtResource("7_bf53h")
+sfx_player = NodePath("../AudioStreamPlayer")
+
+[node name="Points" type="Node2D" parent="." unique_id=1416389012]
+script = ExtResource("7_2irst")
+texture = ExtResource("7_fgofq")
+
+[node name="Button + Dice" type="Node2D" parent="." unique_id=1344579051]
+script = ExtResource("10_71axn")
+dice_textures = Array[Texture2D]([ExtResource("11_x3xnh"), ExtResource("12_8r6kd"), ExtResource("13_tfod6"), ExtResource("14_rajel"), ExtResource("15_vvhu1"), ExtResource("16_lbihj"), ExtResource("17_raj38")])
+button_texture = ExtResource("11_dahhg")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=934327749]
