@@ -15,6 +15,7 @@ func _ready() -> void:
 		die.set_script(load("res://Scripts/Die.gd"))
 		die.global_position = dice_coord[i]
 		die.dice_textures = dice_textures
+		die.die_num = i
 		dice.append(die)
 		add_child(die)
 		

@@ -27,21 +27,34 @@ func _input(event) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		var piece = Global.pieces_in_holes[indexes[hole_index]].back()
 		if get_rect().has_point(to_local(event.position)):
-			var val1: int = indexes[hole_index + Global.die1_val] if hole_index + Global.die1_val <= 23 else 0
-			var val2: int = indexes[hole_index + Global.die2_val] if hole_index + Global.die2_val <= 23 else 0
-			var val3: int = indexes[hole_index + Global.die1_val + Global.die2_val] if hole_index + Global.die1_val + Global.die2_val <= 23 else 0
-			var roll_indexes: Array[int] = [val1, val2, val3]
+			var val1: int = indexes[hole_index + Global.dice_val[0]] \
+							if hole_index + Global.dice_val[0] <= 23 \
+							else 0
+			var val2: int = indexes[hole_index + Global.dice_val[1]] \
+							if hole_index + Global.dice_val[1] <= 23 \
+							else 0
+			var val3: int = indexes[hole_index + Global.dice_val[0] + Global.dice_val[1]] \
+							if hole_index + Global.dice_val[0] + Global.dice_val[1] <= 23 \
+							else 0
+			var can_val3: bool = false
 			for i in indexes:
-				if i in roll_indexes:
+				Global.points[i].hide()
+			for i in [val1, val2, val3]:
+				if i == val3 and !can_val3:
+					pass
+				else:
 					if indexes.find(i) <= hole_index:
 						Global.points[i].hide()
 					elif Global.pieces_in_holes[i].size() == 0:
 						Global.points[i].show()
+						can_val3 = true
 					elif Global.pieces_in_holes[i].back().side == side:
 						Global.points[i].show()
-				else:
-					Global.points[i].hide()
+						can_val3 = true
 			piece.select()
 			get_viewport().set_input_as_handled()
 		else:
 			piece.unselect()
+			Global.selected_piece = null
+			for point in Global.points:
+					point.hide()

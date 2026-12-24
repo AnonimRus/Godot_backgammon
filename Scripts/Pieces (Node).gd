@@ -33,6 +33,10 @@ func _ready() -> void:
 
 
 func set_piece_to_hole(piece: Sprite2D, local_hole_index: int):
+	if local_hole_index - piece.hole_index in Global.dice_val:
+		Global.dice_val[Global.dice_val.find(local_hole_index - piece.hole_index)] = 0
+	else:
+		Global.dice_val = [0, 0]
 	var old_index: int = piece.indexes[piece.hole_index]
 	var new_index: int = piece.indexes[local_hole_index]
 	var vector: Vector2 = Global.holes_coord[new_index]

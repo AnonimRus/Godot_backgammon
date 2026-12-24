@@ -12,6 +12,7 @@ func _input(event) -> void:
 		if get_rect().has_point(to_local(event.position)):
 			Global.roll_dice()
 			Global.play_sound("Dice")
-			get_parent().dice[0].roll(Global.die1_val)
-			get_parent().dice[1].roll(Global.die2_val)
+			get_parent().dice[0].roll(Global.dice_val[0])
+			get_parent().dice[1].roll(Global.dice_val[1])
 			get_viewport().set_input_as_handled()
+			#Global.dice_val = [0, 0]

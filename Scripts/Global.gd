@@ -8,8 +8,7 @@ var die1_coord: Vector2 = Vector2(2014, 105)
 var die2_coord: Vector2 = Vector2(2198, 105)
 var button_coord: Vector2 = Vector2(2107, 300)
 
-var die1_val: int = 0
-var die2_val: int = 0
+var dice_val: Array[int] = [0, 0]
 
 @onready var sfx_player: AudioStreamPlayer
 var sound_cache: Dictionary = {}
@@ -73,9 +72,8 @@ func play_sound(sound: String):
 		sfx_player.play()
 		
 func roll_dice():
-	die1_val = randi_range(1, 6)
-	die2_val = randi_range(1, 6)
+	dice_val[0] = randi_range(1, 6)
+	dice_val[1] = randi_range(1, 6)
 
 func clear_dice():
-	die1_val = 0
-	die2_val = 0
+	dice_val = [0, 0]
