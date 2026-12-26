@@ -24,25 +24,27 @@ func unselect() -> void:
 	
 
 func _input(event) -> void:
-	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		var piece = Global.pieces_in_holes[indexes[hole_index]].back()
-		if get_rect().has_point(to_local(event.position)):
-			var val1: int = indexes[hole_index + Global.dice_val[0]] \
-							if hole_index + Global.dice_val[0] <= 23 \
-							else 0
-			var val2: int = indexes[hole_index + Global.dice_val[1]] \
-							if hole_index + Global.dice_val[1] <= 23 \
-							else 0
-			var val3: int = indexes[hole_index + Global.dice_val[0] + Global.dice_val[1]] \
-							if hole_index + Global.dice_val[0] + Global.dice_val[1] <= 23 \
-							else 0
-			var can_val3: bool = false
-			for i in indexes:
-				Global.points[i].hide()
-			for i in [val1, val2, val3]:
-				if i == val3 and !can_val3:
-					pass
-				else:
+	for point in Global.points:
+		point.get_parent().set_point_to_hole(point, point.hole_index)
+	if Global.side_curent_move != side:
+		pass
+	else:
+		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+			var piece = Global.pieces_in_holes[indexes[hole_index]].back()
+			if get_rect().has_point(to_local(event.position)):
+				var val1: int = indexes[hole_index + Global.dice_val[0]] \
+								if hole_index + Global.dice_val[0] <= 23 \
+								else 0
+				var val2: int = indexes[hole_index + Global.dice_val[1]] \
+								if hole_index + Global.dice_val[1] <= 23 \
+								else 0
+				var val3: int = indexes[hole_index + Global.dice_val[0] + Global.dice_val[1]] \
+								if hole_index + Global.dice_val[0] + Global.dice_val[1] <= 23 \
+								else 0
+				var can_val3: bool = false
+				for i in indexes:
+					Global.points[i].hide()
+				for i in [val1, val2]:
 					if indexes.find(i) <= hole_index:
 						Global.points[i].hide()
 					elif Global.pieces_in_holes[i].size() == 0:
@@ -51,10 +53,17 @@ func _input(event) -> void:
 					elif Global.pieces_in_holes[i].back().side == side:
 						Global.points[i].show()
 						can_val3 = true
-			piece.select()
-			get_viewport().set_input_as_handled()
-		else:
-			piece.unselect()
-			Global.selected_piece = null
-			for point in Global.points:
-					point.hide()
+				if can_val3 and (val1 != 0 or val2 != 0):
+					if indexes.find(val3) <= hole_index:
+						Global.points[val3].hide()
+					elif Global.pieces_in_holes[val3].size() == 0:
+						Global.points[val3].show()
+					elif Global.pieces_in_holes[val3].back().side == side:
+						Global.points[val3].show()
+				piece.select()
+				get_viewport().set_input_as_handled()
+			else:
+				piece.unselect()
+				Global.selected_piece = null
+				for point in Global.points:
+						point.hide()

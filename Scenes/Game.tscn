@@ -27,6 +27,7 @@ texture1_1 = ExtResource("2_7lihs")
 texture1_2 = ExtResource("3_fgofq")
 texture2_1 = ExtResource("4_2irst")
 texture2_2 = ExtResource("5_bf53h")
+chosen_side = 1
 
 [node name="Board" type="Sprite2D" parent="." unique_id=439770730 node_paths=PackedStringArray("sfx_player")]
 position = Vector2(1050, 538)

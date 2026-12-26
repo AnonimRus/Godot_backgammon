@@ -41,7 +41,9 @@ var selected_piece: Sprite2D
 
 var points: Array[Sprite2D] = []
 
-var curent_move: int = 0
+var side_curent_move: int = 0
+var side_1_moved_head: bool = false
+var side_2_moved_head: bool = false
 var chosen_side: int = 0
 
 
